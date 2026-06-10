@@ -9,11 +9,10 @@ Pillow==10.1.0
 reportlab==4.0.9
 requests==2.31.0
 
-# Optional providers for image generation support
 google-generativeai==0.3.0
 stability-sdk==0.8.3
 
-# Uncomment below if using Hugging Face Diffusers provider
+
 # diffusers==0.38.0
 # transformers==4.41.0
 # torch==2.3.0
