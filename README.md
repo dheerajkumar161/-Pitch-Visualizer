@@ -119,6 +119,10 @@ Open your browser and navigate to **`http://127.0.0.1:8000`** to generate your s
 
 ---
 
+## Demo Video
+
+https://drive.google.com/file/d/19X4PYM6YzCIv5W7oIthPxDoVatEoFaen/view?usp=sharing
+
 ## 📋 API Specifications
 
 - **`GET /`**: Renders the main dashboard input screen.
