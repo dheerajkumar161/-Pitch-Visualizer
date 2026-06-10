@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-shell">
+  <!-- Storyboard Presentation Panel -->
+  <section class="storyboard-panel">
+    <div class="storyboard-header-row">
+      <div class="header-left">
+        <h2 class="panel-section-title">
+          <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M9 3V21" stroke="currentColor" stroke-width="2"/>
+            <path d="M15 3V21" stroke="currentColor" stroke-width="2"/>
+            <path d="M3 9H21" stroke="currentColor" stroke-width="2"/>
+            <path d="M3 15H21" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          Your storyboard (Static Render)
+        </h2>
+      </div>
+      <div class="header-right">
+        <span class="panel-meta">{{ scenes | length }} PANELS &bull; {{ style | upper }}</span>
+        <div class="storyboard-actions">
+          <button id="export-json-btn" class="action-btn-secondary">Export JSON</button>
+          <button id="export-pdf-btn" class="action-btn-secondary">Export PDF</button>
+          <a href="/" class="generate-button" style="padding: 8px 16px; font-size: 0.85rem; text-decoration: none; display: inline-flex; align-items: center;">New Pitch</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Storyboard Grid -->
+    <div class="storyboard-grid">
+      {% for scene in scenes %}
+      <article class="scene-card" id="scene-card-{{ scene.id }}" data-text="{{ scene.text }}">
+        <div class="scene-image-wrapper">
+          <span class="panel-badge">Panel {{ "%02d" | format(scene.id) }}</span>
+          {% if scene.image_path %}
+          <img class="loaded" src="{{ scene.image_path }}" alt="Scene {{ scene.id }}" />
+          {% else %}
+          <div class="error-card-body">
+            <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span class="error-message">Generation failed</span>
+          </div>
+          {% endif %}
+        </div>
+        <div class="scene-body">
+          <p class="scene-caption">{{ scene.text }}</p>
+
+          <!-- Visual Prompt Disclosure -->
+          <div class="prompt-disclosure">
+            <button type="button" class="disclosure-trigger" onclick="toggleDisclosure(this)">
+              <svg class="trigger-arrow" viewBox="0 0 8 8">
+                <polygon points="0,0 8,4 0,8" />
+              </svg>
+              Show engineered prompt
+            </button>
+            <div class="disclosure-content">
+              <div class="prompt-box">{{ scene.prompt }}</div>
+            </div>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <!-- Narrative Insights Section -->
+    <div class="insights-container">
+      <hr class="divider" />
+      <div class="insights-grid">
+        <div class="insight-card">
+          <h3 class="insight-title">Executive Summary</h3>
+          <p class="insight-body">{{ summary.summary_sentence }}</p>
+          <p class="insight-sales-msg"><strong>Sales Message:</strong> {{ summary.sales_message }}</p>
+        </div>
+
+        <div class="insight-card">
+          <h3 class="insight-title">Story Bible</h3>
+          <div class="bible-details">
+            <p><strong>Main Character:</strong> {{ bible.characters | join(', ') }}</p>
+            <p><strong>Environment:</strong> {{ bible.locations | join(', ') }}</p>
+            <p><strong>Visual Style:</strong> {{ bible.visual_style }}</p>
+            <p><strong>Key Attributes:</strong> {{ bible.attributes | join(', ') }}</p>
+          </div>
+        </div>
+
+        <div class="insight-card">
+          <h3 class="insight-title">Impact Dashboard</h3>
+          <div class="scores-list">
+            {% for score in scores %}
+            <div class="score-item">
+              <div class="score-info">
+                <span class="score-name">{{ score.label }}</span>
+                <span class="score-val">{{ score.score }}</span>
+              </div>
+              <div class="score-bar-bg">
+                <div class="score-bar-fill" style="width: {{ score.score }}%"></div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Bootstrap storyboardData context for JS exports -->
+<script>
+  window.storyboardData = {{ {
+    "narrative": narrative,
+    "style": style,
+    "analysis": analysis,
+    "bible": bible,
+    "scenes": scenes,
+    "scores": scores,
+    "summary": summary,
+  } | tojson }};
+</script>
+{% endblock %}

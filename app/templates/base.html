@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Pitch Visualizer - From Words to Storyboard</title>
+    <!-- Google Fonts for Editorial Serif and Modern Sans-serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css" />
+    <script src="/static/js/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="app-header">
+        <div class="header-logo">
+          <svg class="clapper-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 8H20V18C20 19.1046 19.1046 20 18 20H6C4.89543 20 4 19.1046 4 18V8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 8L7 4H10L7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 8L13 4H16L13 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 8L19 4H20C21.1046 4 22 4.89543 22 6V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 8H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div class="logo-text">
+            <span class="logo-title">Pitch Visualizer</span>
+            <span class="logo-subtitle">FROM WORDS TO STORYBOARD</span>
+        </div>
+      </header>
+      
+      <main class="page-content">
+        {% block content %}{% endblock %}
+      </main>
+      
+      <footer class="page-footer">
+        <p>Pitch Visualizer &bull; Programmatic Storyboarding &copy; 2026 &bull; Designed for Sales Storytelling</p>
+      </footer>
+    </div>
+  </body>
+</html>
